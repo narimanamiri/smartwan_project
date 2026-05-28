@@ -1,0 +1,59 @@
+{
+  "wan_paths": [
+    {
+      "name": "wan1",
+      "interface": "eth0",
+      "gateway": "192.0.2.1",
+      "table": 100,
+      "mark": 101,
+      "weight": 1.0,
+      "probe_targets": [
+        "1.1.1.1",
+        "8.8.8.8"
+      ],
+      "probe_interval_sec": 2.5,
+      "route_metric": 100
+    },
+    {
+      "name": "wan2",
+      "interface": "eth1",
+      "gateway": "198.51.100.1",
+      "table": 200,
+      "mark": 102,
+      "weight": 0.95,
+      "probe_targets": [
+        "1.0.0.1",
+        "9.9.9.9"
+      ],
+      "probe_interval_sec": 2.5,
+      "route_metric": 110
+    }
+  ],
+  "probe_timeout_sec": 1.2,
+  "flow_poll_interval_sec": 1.0,
+  "assign_interval_sec": 1.0,
+  "reward_interval_sec": 5.0,
+  "hold_seconds_interactive": 30,
+  "hold_seconds_realtime": 60,
+  "hold_seconds_streaming": 180,
+  "hold_seconds_bulk": 300,
+  "default_timeout_seconds": 90,
+  "sticky_min_seconds": 20,
+  "health_weight": 0.7,
+  "learned_weight": 0.3,
+  "jitter_penalty": 0.8,
+  "loss_penalty": 12.0,
+  "retrans_penalty": 4.0,
+  "rate_penalty": 0.02,
+  "dry_run": true,
+  "manage_routing_tables": true,
+  "manage_nft": true,
+  "learning_decay": 0.92,
+  "reward_smoothing": 0.3,
+  "max_destinations_per_path": 20000,
+  "conntrack_command": "conntrack",
+  "ping_command": "ping",
+  "nft_command": "nft",
+  "ip_command": "ip",
+  "ss_command": "ss"
+}
